@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janis Bailitis - Personal Webpage</title>
+
+  <style>
+
+    :root {
+      color-scheme: light;
+      --background: #f7f8fa;
+      --text: #606060;
+      --link: #326eb8;
+      --link-hover: #333333;
+      --control-border: #999999;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --background: #1e1e1e;
+        --text: #d0d0d0;
+        --link: #82b5ff;
+        --link-hover: #ffffff;
+        --control-border: #888888;
+      }
+    }
+
+    :root:has(#dark-mode:checked) {
+      color-scheme: dark;
+      --background: #1e1e1e;
+      --text: #d0d0d0;
+      --link: #82b5ff;
+      --link-hover: #ffffff;
+      --control-border: #888888;
+    }
+
+    :root:has(#light-mode:checked) {
+      color-scheme: light;
+      --background: #f7f8fa;
+      --text: #606060;
+      --link: #326eb8;
+      --link-hover: #333333;
+      --control-border: #999999;
+    }
+
+    /* ========================================
+       Load Computer Modern Bright font.
+       This font is used for the text on the website.
+       The font is licensed under the SIL OPEN FONT LICENSE, Version 1.1.
+       The license text can be accessed at https://bailitis.uk/fonts/Bright/OFL.txt
+       ======================================== */
+
+        @font-face {
+      font-family: 'Computer Modern Bright';
+      src: url('fonts/Bright/cmunbmr.eot');
+      src: url('fonts/Bright/cmunbmr.eot?#iefix') format('embedded-opentype'),
+        url('fonts/Bright/cmunbmr.woff') format('woff'),
+        url('fonts/Bright/cmunbmr.ttf') format('truetype'),
+        url('fonts/Bright/cmunbmr.svg#cmunbmr') format('svg');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Computer Modern Bright';
+      src: url('fonts/Bright/cmunbbx.eot');
+      src: url('fonts/Bright/cmunbbx.eot?#iefix') format('embedded-opentype'),
+        url('fonts/Bright/cmunbbx.woff') format('woff'),
+        url('fonts/Bright/cmunbbx.ttf') format('truetype'),
+        url('fonts/Bright/cmunbbx.svg#cmunbbx') format('svg');
+      font-weight: bold;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Computer Modern Bright';
+      src: url('fonts/Bright/cmunbmo.eot');
+      src: url('fonts/Bright/cmunbmo.eot?#iefix') format('embedded-opentype'),
+        url('fonts/Bright/cmunbmo.woff') format('woff'),
+        url('fonts/Bright/cmunbmo.ttf') format('truetype'),
+        url('fonts/Bright/cmunbmo.svg#cmunbmo') format('svg');
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    @font-face {
+      font-family: 'Computer Modern Bright';
+      src: url('fonts/Bright/cmunbxo.eot');
+      src: url('fonts/Bright/cmunbxo.eot?#iefix') format('embedded-opentype'),
+        url('fonts/Bright/cmunbxo.woff') format('woff'),
+        url('fonts/Bright/cmunbxo.ttf') format('truetype'),
+        url('fonts/Bright/cmunbxo.svg#cmunbxo') format('svg');
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Computer Modern Bright", Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .theme-controls {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 20px 0;
+      font-size: 14px;
+    }
+
+    .theme-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-controls input {
+      margin: 0;
+      accent-color: var(--link);
+      cursor: pointer;
+    }
+
+    .header {
+      padding: 25px 16px 20px;
+    }
+
+    .header-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .portrait {
+      width: 130px;
+      height: 160px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      text-align: center;
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 16px;
+    }
+
+    .academic-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .academic-links a,
+    .academic-links .separator {
+      color: var(--link);
+    }
+
+    .academic-links a {
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .academic-links a:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      width: 50%;
+      margin: 0 auto;
+      padding: 16px 0 10px;
+    }
+
+    .monospace {
+      font-family: monospace;
+    }
+
+    .main-text {
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 25px 0 15px;
+    }
+
+    h3 {
+      font-size: 19px;
+      font-weight: 600;
+      margin: 20px 0 10px;
+    }
+
+    p {
+      margin: 0 0 17px;
+    }
+
+    .content a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .content a:hover {
+      color: var(--link-hover);
+    }
+
+    ol {
+      padding-left: 25px;
+      margin: 12px 0 20px;
+    }
+
+    li {
+      margin-bottom: 15px;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 15px;
+      padding: 20px 15px;
+      margin-top: 10px;
+    }
+
+    footer a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    footer a:hover {
+      color: var(--link-hover);
+    }
+
+    @media (max-width: 900px) {
+      .content {
+        width: auto;
+        padding: 16px 20px 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-layout {
+        gap: 14px;
+      }
+
+      .portrait {
+        width: 90px;
+        height: 115px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .subtitle {
+        font-size: 20px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .academic-links {
+        font-size: 15px;
+      }
+
+      .theme-controls {
+        gap: 10px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="theme-controls" role="group" aria-label="Farbschema">
+    <label>
+      <input type="radio" name="theme" id="system-mode" checked>
+      System
+    </label>
+
+    <label>
+      <input type="radio" name="theme" id="light-mode">
+      Light
+    </label>
+
+    <label>
+      <input type="radio" name="theme" id="dark-mode">
+      Dark
+    </label>
+  </div>
+
+  <header class="header">
+
+    <div class="header-layout">
+
+      <img
+        class="portrait"
+        src="target.jpg"
+        alt="Portrait of Janis Bailitis"
+      >
+
+      <div class="header-text">
+
+        <h1><strong>Janis Bailitis</strong></h1>
+
+        <p class="monospace">
+          jb4021 [at] hw.ac.uk
+        </p>
+
+        <nav class="academic-links" aria-label="Academic links">
+          <a href="https://github.com/Janis-Bai/">Github</a>
+          <span class="separator" aria-hidden="true">•</span>
+          <a href="https://orcid.org/0009-0002-3167-2662">ORCID</a>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="content">
+
+    <p class="main-text">
+      I am Janis Bailitis and currently a PhD student at <a href="https://www.hw.ac.uk/">Heriot-Watt University</a> in Edinburgh,
+      supervised by <a href="https://www.k-stark.de/">Kathrin Stark</a> and <a href="https://www.macs.hw.ac.uk/~ek19/">Ekaterina Komendantskaya</a>.
+    </p>
+
+    <p class="main-text">
+      I obtained a Master's degree in <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-mathematics-and-foundations-of-computer-science">
+      Mathematics and Foundations of Computer Science</a> from the 
+      <a href="https://www.ox.ac.uk/">University of Oxford</a> in 2025 and a Bachelor's degree in
+      <a href="https://www.uni-saarland.de/studium/angebot/bachelor/mathematik-informatik.html">Mathematics and Computer Science</a>
+      from <a href="https://www.uni-saarland.de/start.html">Saarland University</a> in 2024.
+    </p>
+
+    <h2><strong>Workshop Publications</strong></h2>
+    <ul class="main-text">
+      <li><strong>Towards Quantitative Logics in Rocq</strong>.
+      <i>Janis Bailitis, Reynald Affeldt, Alessandro Bruni, Alessio Coltellacci,
+        Ekaterina Komendantskaya, Kathrin Stark</i>. The Rocqshop (2026). <br />
+        (<a href="https://coq-workshop.gitlab.io/2026/files/EA1.pdf">pdf</a>)</li>
+      <li><strong>Löb's Theorem and Provability Predicates in Rocq</strong>.
+      <i>Janis Bailitis, Dominik Kirst, Yannick Forster</i>. TYPES (2025). <br />
+        (<a href="https://msp.cis.strath.ac.uk/types2025/abstracts/TYPES2025_paper17.pdf">pdf</a>)
+        (<a href="https://msp.cis.strath.ac.uk/types2025/slides/TYPES2025-slides17.pdf">slides</a>)
+        (<a href="https://youtu.be/2ieFq8qgICU">recording</a>)
+      </li>
+    </ul>
+
+    <h2><strong>Theses</strong></h2>
+    <h3 class="main-text">Master's thesis: Structural Aspects of Banach Categories (2025)</h3>
+    <p class="main-text">
+      Advised by <a href="https://pedrohaa.github.io/">Pedro H. Azevedo de Amorim</a>
+      and <a href="https://ruben-van-belle.github.io/">Ruben van Belle.</a> </p>
+      <ul class="main-text">
+      <li>
+      Updated version of thesis with minor corrections to typographical errors available
+      <a href="Bailitis_Updated_Thesis.pdf">here</a> (version as of September 28, 2025).</li>
+      <li>
+      PDF of thesis, as submitted for assessment, available <a href="thesis/Bailitis_Submitted_Thesis.pdf">here</a>.</li>
+      </ul>
+
+    <h3 class="main-text">Bachelor's thesis: Löb's Theorem and Provability Predicates in Coq (2024)</h3>
+    <p class="main-text">
+      Advised by <a href="https://yforster.de/">Yannick Forster</a> and 
+      <a href="https://www.ps.uni-saarland.de/~kirst/">Dominik Kirst</a> under supervison of 
+      <a href="https://www.ps.uni-saarland.de/~smolka/">Gert Smolka</a>. </p>
+      <ul class="main-text">
+      <li>
+      PDF available <a href="https://www.ps.uni-saarland.de/~bailitis/bachelor/Bailitis_thesis.pdf">here</a>.</li>
+      <li>
+      Thesis website with all resources linked <a href="https://www.ps.uni-saarland.de/~bailitis/bachelor.php">here</a>.</li>
+      </ul>
+  </main>
+
+  <footer>This website uses the Computer Modern Bright font. Font license: <a href="fonts/Bright/OFL.txt">SIL OPEN FONT LICENSE Version 1.1</a></footer>
+
+</body>
+</html>
